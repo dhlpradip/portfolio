@@ -28,7 +28,7 @@ import preetyFlowerShopLogo from "@/public/demos/flowers.webp";
 import type { SiteData } from "@/lib/types";
 
 export const siteData: SiteData = {
-  resumeUrl: "/resume/pradeep-dahal-senior-frontend-engineer.pdf",
+  resumeUrl: "/resume/Pradeep_Dahal_Detailed_Software_Application_Developer_CV.pdf",
   careerStartYear: 2021,
   githubUsername: "dhlpradip",
   name: "Pradeep Dahal",
