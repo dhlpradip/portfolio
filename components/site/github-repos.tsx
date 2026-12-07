@@ -16,7 +16,7 @@ type GithubRepo = {
   archived: boolean;
 };
 
-async function fetchRepos(): Promise<GithubRepo[]> {
+export async function fetchRepos(): Promise<GithubRepo[]> {
   try {
     const response = await fetch(
       `https://api.github.com/users/${siteData.githubUsername}/repos?sort=pushed&per_page=100`,

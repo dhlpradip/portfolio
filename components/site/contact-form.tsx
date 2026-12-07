@@ -60,7 +60,7 @@ export function ContactForm() {
         </div>
       </Reveal>
 
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
+      <div className="grid gap-8">
         <Reveal>
           <div className="space-y-3">
             <a

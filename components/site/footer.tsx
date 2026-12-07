@@ -3,6 +3,7 @@
 import { AiOutlineGithub, AiOutlineLinkedin } from "react-icons/ai";
 import { FaXTwitter } from "react-icons/fa6";
 import Link from "next/link";
+import { features } from "@/lib/features";
 import { siteData } from "@/lib/data";
 import {
   Tooltip,
@@ -32,6 +33,7 @@ export function Footer() {
             </p>
             <p className="mt-4 font-body text-xs text-muted-foreground">
               © {new Date().getFullYear()} ·{" "}
+              {features.writingsPublic && <><Link href="/writings" className="text-primary hover:underline">Writings</Link> · </>}
               <Link
                 href="https://mind.erpradeepdahal.com.np/"
                 target="_blank"

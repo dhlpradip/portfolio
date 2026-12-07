@@ -31,7 +31,6 @@ type SectionProps = {
 
 export function Section({
   id,
-  label,
   children,
   className,
   alt,
@@ -40,18 +39,11 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "relative py-24 md:py-32",
+        "relative py-12 md:py-16",
         alt && "section-alt -mx-5 px-5 md:-mx-8 md:px-8",
         className
       )}
     >
-      {label && (
-        <div className="relative mb-12 md:mb-16">
-          <span className="font-mono text-xs font-medium uppercase tracking-[0.35em] text-primary">
-            {label}
-          </span>
-        </div>
-      )}
       {children}
     </section>
   );

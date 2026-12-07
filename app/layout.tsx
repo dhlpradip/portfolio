@@ -1,26 +1,17 @@
+import { pageAlternates } from "@/lib/page-alternates";
 import type { Metadata } from "next";
-import { Fraunces, JetBrains_Mono } from "next/font/google";
+
 import { Analytics } from "@vercel/analytics/react";
 import { ThemeProvider } from "@/components/site/theme-provider";
+import { CursorPattern } from "@/components/site/cursor-pattern";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { Toaster } from "@/components/ui/sonner";
 import { siteData } from "@/lib/data";
 import "./globals.css";
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
+  alternates: pageAlternates("/"),
   metadataBase: new URL(siteData.siteMeta.domain),
   title: {
     default: siteData.siteMeta.title,
@@ -28,7 +19,6 @@ export const metadata: Metadata = {
   },
   description: siteData.siteMeta.description,
   robots: { index: true, follow: true },
-  alternates: { canonical: siteData.siteMeta.domain },
   verification: {
     google: siteData.siteMeta.googleVerifications,
   },
@@ -77,7 +67,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${jetbrainsMono.variable} ${fraunces.variable}`}
+
     >
       <body className="min-h-screen antialiased">
         <script
@@ -90,9 +80,14 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
+          <CursorPattern />
+          <div className="personal-shell">
+            <Navbar resumeUrl={siteData.resumeUrl} />
+            <div className="reading-column">
+              <main id="content">{children}</main>
+              <Footer />
+            </div>
+          </div>
           <Toaster />
           <Analytics />
         </ThemeProvider>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import AboutImage from "@/public/about.jpg";
+import AboutImage from "@/public/about-photo.webp";
 import { siteData } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/reveal";
@@ -14,7 +14,7 @@ export function AboutSection() {
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-card">
             <Image
               src={AboutImage}
-              alt="About Pradeep Dahal"
+              alt="Pradeep Dahal outdoors with hills and clouds behind him"
               fill
               className="object-cover contrast-[1.05] saturate-[0.9]"
               sizes="(max-width: 1024px) 100vw, 40vw"

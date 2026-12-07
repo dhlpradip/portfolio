@@ -1,3 +1,4 @@
+import { pageAlternates } from "@/lib/page-alternates";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageShell, Section } from "@/components/site/page-shell";
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
+    alternates: pageAlternates(`/writings/${slug}`),
     title: writing.title,
     description: writing.excerpt,
     ...(features.writingsPublic

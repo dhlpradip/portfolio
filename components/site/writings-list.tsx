@@ -1,7 +1,6 @@
 import type { Writing } from "@/lib/types";
 import { writingsCopy } from "@/lib/writings";
 import { WritingCard } from "@/components/site/writing-card";
-import { SectionHeading } from "@/components/site/page-shell";
 import { WritingsPreviewBanner } from "@/components/site/writings-preview-banner";
 import { Reveal } from "@/components/site/reveal";
 
@@ -14,10 +13,8 @@ export function WritingsList({ writings }: WritingsListProps) {
     <div>
       <WritingsPreviewBanner />
       <Reveal>
-        <SectionHeading
-          title={writingsCopy.title}
-          subtitle={writingsCopy.subtitle}
-        />
+        <h1 className="folio-title">Writings</h1>
+        <p className="mb-10">{writingsCopy.subtitle}</p>
       </Reveal>
       {writings.length === 0 ? (
         <p className="font-serif text-lg text-muted-foreground">

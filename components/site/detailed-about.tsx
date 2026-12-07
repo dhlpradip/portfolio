@@ -1,5 +1,5 @@
 import Image from "next/image";
-import AboutImage from "@/public/about-img.png";
+import AboutImage from "@/public/about-photo.webp";
 import { siteData } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/site/reveal";
@@ -29,15 +29,16 @@ function EducationList() {
 
 export function DetailedAbout() {
   return (
-    <div className="space-y-20 md:space-y-28">
+    <div className="space-y-12">
+      <h1 className="folio-title">About Pradeep</h1>
       <Reveal>
-        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="relative aspect-[4/5] w-full overflow-hidden">
+        <div className="grid items-start gap-7">
+          <div className="relative aspect-[5/3] w-full overflow-hidden">
             <Image
               src={AboutImage}
-              alt="About Pradeep Dahal"
+              alt="Pradeep Dahal outdoors with hills and clouds behind him"
               fill
-              className="object-cover"
+              className="object-cover object-center"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
             <div className="absolute inset-0 ring-1 ring-inset ring-foreground/10" />
@@ -58,7 +59,7 @@ export function DetailedAbout() {
 
       <Reveal>
         <SectionHeading title={siteData.about.skillsHeading} />
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2">
           {siteData.capabilityGroups.map((group) => (
             <div key={group.name}>
               <h3 className="mb-5 font-body text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">

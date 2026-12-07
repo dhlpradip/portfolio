@@ -18,9 +18,9 @@ export default function OpengraphImage() {
           justifyContent: "center",
           padding: "80px",
           background:
-            "linear-gradient(135deg, #0b0f1a 0%, #101828 55%, #0b1220 100%)",
-          color: "#e8eaf0",
-          fontFamily: "Georgia, serif",
+            "#251d49",
+          color: "#f1eff8",
+          fontFamily: "Arial, sans-serif",
         }}
       >
         <div
@@ -28,11 +28,11 @@ export default function OpengraphImage() {
             display: "flex",
             fontSize: 30,
             fontFamily: "monospace",
-            color: "#8fb8dd",
+            color: "#c8b4ff",
             marginBottom: 28,
           }}
         >
-          {"<Pradeep/>"}
+          PD
         </div>
         <div
           style={{
@@ -50,7 +50,7 @@ export default function OpengraphImage() {
             display: "flex",
             fontSize: 34,
             marginTop: 26,
-            color: "#9aa7ba",
+            color: "#efe4ff",
           }}
         >
           Senior Frontend & Product Engineer · React · Next.js · TypeScript
@@ -62,12 +62,12 @@ export default function OpengraphImage() {
             marginTop: 90,
             fontSize: 26,
             fontFamily: "monospace",
-            color: "#6d7a8f",
+            color: "#c8b4ff",
           }}
         >
           <span>erpradeepdahal.com.np</span>
-          <span style={{ color: "#8fb8dd" }}>
-            Performance · AI Interfaces · Product Delivery
+          <span style={{ color: "#c8b4ff" }}>
+            Kathmandu, Nepal
           </span>
         </div>
       </div>

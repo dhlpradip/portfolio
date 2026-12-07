@@ -1,8 +1,12 @@
+import { pageAlternates } from "@/lib/page-alternates";
 import type { Metadata } from "next";
+import { BouquetCart } from "@/components/site/project-demos";
+import { NakshaMap } from "@/components/site/naksha-demo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AiOutlineGithub } from "react-icons/ai";
+import { SiNpm } from "react-icons/si";
 import { PageShell } from "@/components/site/page-shell";
 import { Reveal } from "@/components/site/reveal";
 import { caseStudies, getCaseStudy } from "@/lib/case-studies";
@@ -22,6 +26,7 @@ export async function generateMetadata({
   const caseStudy = getCaseStudy(slug);
   if (!caseStudy) return {};
   return {
+    alternates: pageAlternates(`/projects/${slug}`),
     title: `${caseStudy.title} — Case Study`,
     description: caseStudy.tagline,
   };
@@ -96,11 +101,22 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   <span aria-hidden>↗</span>
                 </a>
               )}
+              {caseStudy.packageUrl && (
+                <a
+                  href={caseStudy.packageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-wider hover:text-primary"
+                >
+                  <SiNpm className="h-4 w-4" aria-hidden="true" />
+                  npm package
+                </a>
+              )}
             </div>
           </header>
         </Reveal>
 
-        <Reveal delay={0.1}>
+        {slug !== "nepal-naksha" && <Reveal delay={0.1}>
           <div className="relative mt-14 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border bg-secondary/30">
             <Image
               src={caseStudy.heroImage}
@@ -111,9 +127,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               sizes="(max-width: 1024px) 100vw, 896px"
             />
           </div>
-        </Reveal>
+        </Reveal>}
 
         <div className="mt-16 space-y-14 md:mt-20">
+          {slug === "nepal-naksha" && <section aria-label="Try Nepal Naksha"><NakshaMap /></section>}
+          {slug === "preety-flower-shop" && <BouquetCart/>}
           {caseStudy.sections.map((section, i) => (
             <Reveal key={section.heading} delay={0.05 * (i + 1)}>
               <section>

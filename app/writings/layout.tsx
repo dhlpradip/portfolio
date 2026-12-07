@@ -1,8 +1,10 @@
+import { pageAlternates } from "@/lib/page-alternates";
 import type { Metadata } from "next";
 import { features } from "@/lib/features";
 import { writingsCopy } from "@/lib/writings";
 
 export const metadata: Metadata = {
+  alternates: pageAlternates("/writings"),
   title: writingsCopy.title,
   description: writingsCopy.subtitle,
   ...(features.writingsPublic

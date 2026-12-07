@@ -1,5 +1,7 @@
 import type { StaticImageData } from "next/image";
-import kailekoCard from "@/public/kaileko.svg";
+import { naksha } from "./nepal-naksha";
+import nakshaMap from "@/public/demos/nepal-naksha.webp";
+import kailekoCard from "@/public/demos/kaileko.webp";
 import emptyOrchestraLogo from "@/public/empty-orchestra.svg";
 import expressAcademyLogo from "@/public/express-academy.svg";
 import learnAgenticAiLogo from "@/public/learn-agentic-ai.svg";
@@ -10,7 +12,7 @@ import nepalElectionCard from "@/public/nepal-election.svg";
 import nepaliCnnCard from "@/public/nepali-cnn.svg";
 import sendThemASongLogo from "@/public/sendthemasong.svg";
 import nestjsAcademyLogo from "@/public/nestjs-academy.svg";
-import preetyFlowerShopLogo from "@/public/preety-flower-shop.svg";
+import preetyFlowerShopLogo from "@/public/demos/flowers.webp";
 
 export type CaseStudySection = {
   heading: string;
@@ -25,11 +27,53 @@ export type CaseStudy = {
   stack: string[];
   repoUrl?: string;
   liveUrl?: string;
+  packageUrl?: string;
   heroImage: StaticImageData;
   sections: CaseStudySection[];
 };
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: naksha.slug,
+    title: naksha.title,
+    tagline: "A React map that lets developers work with Nepal's 77 districts as actual places and data, not just shapes on a screen.",
+    year: "2026",
+    stack: ["React", "TypeScript", "SVG", "npm"],
+    repoUrl: naksha.github,
+    liveUrl: "https://dhlpradip.github.io/nepal-naksha-demo/",
+    packageUrl: naksha.npm,
+    heroImage: nakshaMap,
+    sections: [
+      {
+        heading: "Why I built it",
+        paragraphs: [
+          "I wanted a Nepal map I could put into a React application and immediately use for something. A district picker needs more than a picture: the selected district has to connect to names, provinces, and the rest of the application's data.",
+          "I built Nepal Naksha as a reusable component and published it as nepal-naksha-react, so the map can be used without copying boundary paths or rebuilding the same interactions for every project.",
+        ],
+      },
+      {
+        heading: "Getting the geography right",
+        paragraphs: [
+          "The map covers all 77 districts and seven provinces using Nepal's post-2015 federal boundaries. Each district has a shape and metadata, including its English and Nepali names and headquarters. I used the bilingual district data from sandipbgt/nepal-data as a source for that metadata.",
+          "Names are a practical problem in real applications. A dataset might say Kavre, while the canonical name is Kavrepalanchok; another might say Chitwon instead of Chitwan. The package resolves common aliases and Devanagari input to one district identity, so selection and highlighting work with data people actually have.",
+        ],
+      },
+      {
+        heading: "A map that fits the product around it",
+        paragraphs: [
+          "The basic interaction is a controlled district picker: a React app passes the selected value and receives the district and its metadata when someone clicks the map. The same component can highlight a list of locations, focus on one province, switch labels and tooltips to Nepali, or colour districts from application data with a choropleth callback.",
+          "I added routes between district centres or custom map coordinates for delivery and travel views. Routes can carry their own colour, stroke, and hover label. That makes the map useful for showing a journey or service area, rather than ending at a click handler.",
+        ],
+      },
+      {
+        heading: "Packaging it for other developers",
+        paragraphs: [
+          "I kept the runtime package free of extra dependencies beyond React and React DOM peers, exported the district and province data alongside the component, and published TypeScript definitions with the package. It can be used in Next.js and other React setups without bringing in a mapping service.",
+          "The interactive example on this portfolio uses the published package. Pick a district there and the same metadata API returns its Nepali name, province, and headquarters.",
+        ],
+      },
+    ],
+  },
   {
     slug: "kaileko",
     title: "Kaileko",

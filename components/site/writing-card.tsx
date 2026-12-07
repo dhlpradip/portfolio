@@ -24,7 +24,7 @@ export function WritingCard({ writing, index }: WritingCardProps) {
     <Reveal delay={index * 0.06}>
       <Link
         href={`/writings/${writing.slug}`}
-        className="group block border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 md:p-8"
+        className="group block border-t border-border py-6 md:py-8"
       >
         <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider text-muted-foreground">
           <span className="text-primary">{typeLabels[writing.type]}</span>
@@ -43,9 +43,6 @@ export function WritingCard({ writing, index }: WritingCardProps) {
         <p className="mt-3 font-serif text-base leading-relaxed text-muted-foreground">
           {writing.excerpt}
         </p>
-        <span className="mt-5 inline-block font-mono text-xs uppercase tracking-widest text-primary opacity-0 transition-opacity group-hover:opacity-100">
-          Read →
-        </span>
       </Link>
     </Reveal>
   );

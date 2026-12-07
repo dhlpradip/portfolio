@@ -1,4 +1,6 @@
-import kailekoCard from "@/public/kaileko.svg";
+import { naksha } from "./nepal-naksha";
+import nakshaMap from "@/public/demos/nepal-naksha.webp";
+import kailekoCard from "@/public/demos/kaileko.webp";
 import TechKunjaLogo from "@/public/tech-kunja.jpeg";
 import ClamphookLogo from "@/public/clamphook.png";
 import TraversunLogo from "@/public/traversun.png";
@@ -22,7 +24,7 @@ import learnAgenticAiLogo from "@/public/learn-agentic-ai.svg";
 import agentKitLogo from "@/public/agent-kit.svg";
 import nestjsAcademyLogo from "@/public/nestjs-academy.svg";
 import sendThemASongLogo from "@/public/sendthemasong.svg";
-import preetyFlowerShopLogo from "@/public/preety-flower-shop.svg";
+import preetyFlowerShopLogo from "@/public/demos/flowers.webp";
 import type { SiteData } from "@/lib/types";
 
 export const siteData: SiteData = {
@@ -130,6 +132,11 @@ export const siteData: SiteData = {
   ],
   projects: [
     {
+      title: naksha.title, desc: naksha.description, imgUrl: nakshaMap,
+      caseStudy: naksha.slug, link: naksha.npm, category: "product",
+      featured: true, stack: ["React", "TypeScript", "SVG"],
+    },
+    {
       title: "Kaileko",
       link: "https://kaileko.erpradeepdahal.com.np",
       desc: "A full-stack visual history game where players guess the year of public-domain photographs from Nepal, backed by secure curation and private media workflows",
@@ -141,22 +148,12 @@ export const siteData: SiteData = {
       stack: ["React", "TypeScript", "Express", "MongoDB", "Cloudflare R2"],
     },
     {
-      title: "Nepal Premier League",
-      desc: "Built the player registration platform (with payments and admin flows) and the initial website for Nepal's national T20 cricket league",
-      imgUrl: nplLogo,
-      category: "client-work",
-      featured: true,
-      stack: ["React", "Next.js", "TypeScript"],
-    },
-    {
-      title: "Preety Flower Shop",
-      link: "https://prettyflowershop.com",
-      desc: "A full-stack flower shop with a customer storefront, WhatsApp-backed checkout, and an admin portal, all on AWS serverless infrastructure",
-      imgUrl: preetyFlowerShopLogo,
-      caseStudy: "preety-flower-shop",
-      category: "client-work",
-      featured: true,
-      stack: ["React", "AWS", "Serverless"],
+      title: "Send Them A Song",
+      link: "https://mixtape.erpradeepdahal.com.np",
+      desc: "A digital mixtape postcard — pick songs from YouTube, write a note, and share a link that opens as an animated card with playback controls",
+      imgUrl: sendThemASongLogo,
+      caseStudy: "send-them-a-song",
+      category: "engineering-lab",
     },
     {
       title: "Empty Orchestra",
@@ -169,33 +166,22 @@ export const siteData: SiteData = {
       stack: ["Python", "AI", "Demucs"],
     },
     {
-      title: "Learn Agentic AI",
-      link: "https://github.com/dhlpradip/learn-agentic-ai",
-      desc: "An 8-day interactive course for building AI agents in Python — tool loops, MCP, RAG, and evals with a deterministic offline grader",
-      imgUrl: learnAgenticAiLogo,
-      caseStudy: "learn-agentic-ai",
-      category: "product",
-      featured: true,
-      stack: ["Python", "AI Agents", "LLMs"],
-    },
-    {
-      title: "Nepal Election Candidates 2082",
-      link: "https://nepal-election-candidates-2082.vercel.app",
-      desc: "Every candidate in Nepal's 2082 general election, searchable — built on official Election Commission data",
-      imgUrl: nepalElectionCard,
-      caseStudy: "nepal-election-2082",
-      category: "engineering-lab",
-      featured: true,
-      stack: ["Next.js", "React"],
-    },
-    {
-      title: "Nepali Homestays",
-      link: "https://nepali-homestays-web.vercel.app",
-      desc: "A multilingual platform for discovering and booking authentic homestays across Nepal",
-      imgUrl: nepaliHomestaysLogo,
+      title: "Preety Flower Shop",
+      link: "https://prettyflowershop.com",
+      desc: "A full-stack flower shop with a customer storefront, WhatsApp-backed checkout, and an admin portal, all on AWS serverless infrastructure",
+      imgUrl: preetyFlowerShopLogo,
+      caseStudy: "preety-flower-shop",
       category: "client-work",
       featured: true,
-      stack: ["Next.js", "TypeScript"],
+      stack: ["React", "AWS", "Serverless"],
+    },
+    {
+      title: "Nepal Premier League",
+      desc: "Built the player registration platform (with payments and admin flows) and the initial website for Nepal's national T20 cricket league",
+      imgUrl: nplLogo,
+      category: "client-work",
+      featured: true,
+      stack: ["React", "Next.js", "TypeScript"],
     },
     {
       title: "Varicon",
@@ -205,64 +191,9 @@ export const siteData: SiteData = {
       category: "product",
     },
     {
-      title: "Send Them A Song",
-      link: "https://mixtape.erpradeepdahal.com.np",
-      desc: "A digital mixtape postcard — pick songs from YouTube, write a note, and share a link that opens as an animated card with playback controls",
-      imgUrl: sendThemASongLogo,
-      caseStudy: "send-them-a-song",
-      category: "engineering-lab",
-    },
-    {
-      title: "Express Academy",
-      link: "https://github.com/dhlpradip/express-academy",
-      desc: "An 18-day interactive Express.js bootcamp with auto-graded exercises in both JavaScript and TypeScript",
-      imgUrl: expressAcademyLogo,
-      caseStudy: "express-academy",
-      category: "engineering-lab",
-    },
-    {
-      title: "FastAPI Academy",
-      link: "https://github.com/dhlpradip/learn-fastapi",
-      desc: "An 18-day interactive FastAPI + databases bootcamp — auto-graded exercises covering raw SQL, SQLAlchemy, MongoDB, and Docker",
-      imgUrl: fastapiAcademyLogo,
-      caseStudy: "fastapi-academy",
-      category: "engineering-lab",
-    },
-    {
-      title: "NestJS Academy",
-      link: "https://github.com/dhlpradip/learn-nestjs",
-      desc: "An 18-day interactive NestJS bootcamp with auto-graded exercises — decorators, modules, guards, TypeORM, JWT auth, and a WebSocket capstone",
-      imgUrl: nestjsAcademyLogo,
-      caseStudy: "nestjs-academy",
-      category: "engineering-lab",
-    },
-    {
-      title: "agent-kit",
-      link: "https://github.com/dhlpradip/agent-kit",
-      desc: "A portable, tool-agnostic AI coding workflow built on the AGENTS.md standard — one installer for Claude Code, Cursor, Copilot, and more",
-      imgUrl: agentKitLogo,
-      caseStudy: "agent-kit",
-      category: "engineering-lab",
-    },
-    {
-      title: "Neural Network Errors",
-      link: "https://neural-network-errors.vercel.app",
-      desc: "An interactive guide to why neural networks fail to train — underfitting, overfitting, vanishing gradients, and their remedies. Created as a presentation for my Master's studies",
-      imgUrl: neuralErrorsCard,
-      caseStudy: "neural-network-errors",
-      category: "academic",
-    },
-    {
-      title: "Yo App",
+      title: "NPX Enterprise Gateway",
       link: "https://nepalpayment.com",
-      desc: "A Nepal based digital wallet by Nepal Payment Solution",
-      imgUrl: yoAppLogo,
-      category: "client-work",
-    },
-    {
-      title: "Nepal Payment",
-      link: "https://nepalpayment.com",
-      desc: "A Nepal based Payment System Operator (Payment Gateway)",
+      desc: "Payment gateway and merchant-management software for Nepal Payment Solution",
       imgUrl: npsLogo,
       category: "client-work",
     },
@@ -285,6 +216,48 @@ export const siteData: SiteData = {
       link: "https://clamphook.com",
       desc: "An entrance examination preparation platform from Nepal",
       imgUrl: ClamphookLogo,
+      category: "client-work",
+    },
+    {
+      title: "Nepal Election Candidates 2082",
+      link: "https://nepal-election-candidates-2082.vercel.app",
+      desc: "Every candidate in Nepal's 2082 general election, searchable — built on official Election Commission data",
+      imgUrl: nepalElectionCard,
+      caseStudy: "nepal-election-2082",
+      category: "engineering-lab",
+      featured: true,
+      stack: ["Next.js", "React"],
+    },
+    {
+      title: "Nepali Homestays",
+      link: "https://nepali-homestays-web.vercel.app",
+      desc: "A multilingual platform for discovering and booking authentic homestays across Nepal",
+      imgUrl: nepaliHomestaysLogo,
+      category: "client-work",
+      featured: true,
+      stack: ["Next.js", "TypeScript"],
+    },
+    {
+      title: "agent-kit",
+      link: "https://github.com/dhlpradip/agent-kit",
+      desc: "A portable, tool-agnostic AI coding workflow built on the AGENTS.md standard — one installer for Claude Code, Cursor, Copilot, and more",
+      imgUrl: agentKitLogo,
+      caseStudy: "agent-kit",
+      category: "engineering-lab",
+    },
+    {
+      title: "Neural Network Errors",
+      link: "https://neural-network-errors.vercel.app",
+      desc: "An interactive guide to why neural networks fail to train — underfitting, overfitting, vanishing gradients, and their remedies. Created as a presentation for my Master's studies",
+      imgUrl: neuralErrorsCard,
+      caseStudy: "neural-network-errors",
+      category: "academic",
+    },
+    {
+      title: "Yo App",
+      link: "https://nepalpayment.com",
+      desc: "A Nepal based digital wallet by Nepal Payment Solution",
+      imgUrl: yoAppLogo,
       category: "client-work",
     },
     {
@@ -315,6 +288,40 @@ export const siteData: SiteData = {
       desc: "Employee attendance platform for Tech Kunja",
       imgUrl: attendanceAppCard,
       category: "client-work",
+    },
+    {
+      title: "Learn Agentic AI",
+      link: "https://github.com/dhlpradip/learn-agentic-ai",
+      desc: "An 8-day interactive course for building AI agents in Python — tool loops, MCP, RAG, and evals with a deterministic offline grader",
+      imgUrl: learnAgenticAiLogo,
+      caseStudy: "learn-agentic-ai",
+      category: "product",
+      featured: true,
+      stack: ["Python", "AI Agents", "LLMs"],
+    },
+    {
+      title: "Express Academy",
+      link: "https://github.com/dhlpradip/express-academy",
+      desc: "An 18-day interactive Express.js bootcamp with auto-graded exercises in both JavaScript and TypeScript",
+      imgUrl: expressAcademyLogo,
+      caseStudy: "express-academy",
+      category: "engineering-lab",
+    },
+    {
+      title: "FastAPI Academy",
+      link: "https://github.com/dhlpradip/learn-fastapi",
+      desc: "An 18-day interactive FastAPI + databases bootcamp — auto-graded exercises covering raw SQL, SQLAlchemy, MongoDB, and Docker",
+      imgUrl: fastapiAcademyLogo,
+      caseStudy: "fastapi-academy",
+      category: "engineering-lab",
+    },
+    {
+      title: "NestJS Academy",
+      link: "https://github.com/dhlpradip/learn-nestjs",
+      desc: "An 18-day interactive NestJS bootcamp with auto-graded exercises — decorators, modules, guards, TypeORM, JWT auth, and a WebSocket capstone",
+      imgUrl: nestjsAcademyLogo,
+      caseStudy: "nestjs-academy",
+      category: "engineering-lab",
     },
   ],
   experience: [
@@ -408,12 +415,12 @@ export const siteData: SiteData = {
     previewParagraphs: [
       "I am a Senior Frontend and Product Engineer with 5+ years of experience building production software across construction technology, fintech, transportation, and booking. My work centres on frontend architecture, performance, complex product workflows, accessible interfaces, and pragmatic delivery across the stack.",
       "At Varicon, I led frontend delivery for products used by 100+ civil contractors and their workers, reduced a critical workflow from minutes to seconds, and built AI-enabled interfaces including permissions-grounded retrieval, streaming agent chat, summarization, and site-wide search.",
-      "Outside work, I build practical products and write poetry. The professional work should lead this page; writing, books, music, and Nepal can remain visible as the personal layer behind it.",
+      "Outside work, I write poetry in Nepali and make things for myself. Kaileko began with photographs from Nepal’s past. Empty Orchestra came from wanting a backing track for songs I couldn’t find as instrumentals.",
     ],
     fullParagraphs: [
       "I am a Senior Frontend and Product Engineer with 5+ years of experience building production software across construction technology, fintech, transportation, and booking. My work centres on frontend architecture, performance, complex product workflows, accessible interfaces, and pragmatic delivery across the stack.",
       "At Varicon, I led frontend delivery for products used by 100+ civil contractors and their workers, reduced a critical workflow from minutes to seconds, and built AI-enabled interfaces including permissions-grounded retrieval, streaming agent chat, summarization, and site-wide search.",
-      "Outside work, I build practical products and write poetry. The professional work should lead this page; writing, books, music, and Nepal can remain visible as the personal layer behind it.",
+      "Outside work, I write poetry in Nepali and make things for myself. Kaileko began with photographs from Nepal’s past. Empty Orchestra came from wanting a backing track for songs I couldn’t find as instrumentals.",
     ],
     multilingualLines: [
       "I can speak English (IELTS 8.0, if you want it in writing),",
