@@ -8,6 +8,15 @@ const initial = ["10100101", "10001010", "10001000"].map(row =>
 );
 const melody = [330, 392, 494, 440, 392, 330, 294, 392];
 
+function createAudioContext() {
+  const audioWindow = window as Window & {
+    webkitAudioContext?: typeof AudioContext;
+  };
+  const AudioContextConstructor = window.AudioContext ?? audioWindow.webkitAudioContext;
+  if (!AudioContextConstructor) return null;
+  return new AudioContextConstructor();
+}
+
 function sound(ctx: AudioContext, track: number, beat: number, time: number) {
   const osc = ctx.createOscillator();
   const volume = ctx.createGain();
@@ -39,19 +48,19 @@ export function LoopMachine() {
   useEffect(() => {
     const ctx = context.current;
     if (!playing || !ctx) return;
-    let next = ctx.currentTime + 0.04;
+    let next = ctx.currentTime + 0.05;
     let step = 0;
     const tick = () => {
       if (ctx.state !== "running") return;
-      next = Math.max(next, ctx.currentTime);
-      if (next > ctx.currentTime + 0.04) return;
       const { pattern, muted } = settings.current;
-      pattern.forEach((row, i) => {
-        if (row[step] && !(muted && i === 0)) sound(ctx, i, step, next);
-      });
-      setBeat(step);
-      step = (step + 1) % 8;
-      next += 60 / 112 / 2;
+      while (next < ctx.currentTime + 0.1) {
+        pattern.forEach((row, i) => {
+          if (row[step] && !(muted && i === 0)) sound(ctx, i, step, next);
+        });
+        setBeat(step);
+        step = (step + 1) % 8;
+        next += 60 / 112 / 2;
+      }
     };
     tick();
     const timer = window.setInterval(tick, 25);
@@ -63,7 +72,11 @@ export function LoopMachine() {
   async function toggle() {
     if (playing) { setPlaying(false); setBeat(-1); return; }
     try {
-      context.current ??= new AudioContext();
+      context.current ??= createAudioContext();
+      if (!context.current) {
+        setError("Audio playback is not supported in this browser.");
+        return;
+      }
       await context.current.resume();
       setError("");
       setPlaying(true);
